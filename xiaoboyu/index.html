@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#070a18">
+<title>小博宇 · 星海救援</title>
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+<div id="frame">
+  <canvas id="stars" width="270" height="480"></canvas>
+  <div id="vig"></div>
+  <div id="scan"></div>
+
+  <!-- 主菜单 -->
+  <section class="screen" id="screen-menu">
+    <div class="menu-head">
+      <span class="ver">V1.0 正式版</span>
+      <button class="soundbtn" id="soundToggle" aria-label="音效开关">🔊</button>
+    </div>
+    <div class="logo-wrap">
+      <div class="kicker">PIXEL SHOOTER</div>
+      <h1 class="title">小博宇</h1>
+      <div class="subtitle">星海救援</div>
+    </div>
+    <div class="ship-stage">
+      <div class="ship-base"></div>
+      <svg class="ship" viewBox="0 0 28 30" shape-rendering="crispEdges" aria-hidden="true">
+        <rect x="13" y="1" width="2" height="5" fill="#5ef2ff"/>
+        <rect x="11" y="4" width="6" height="4" fill="#e9f7ff"/>
+        <rect x="9" y="8" width="10" height="10" fill="#dfeeff"/>
+        <rect x="11" y="10" width="6" height="5" fill="#ff5d8f"/>
+        <rect x="12" y="11" width="4" height="3" fill="#ffd84d"/>
+        <rect x="3" y="13" width="8" height="4" fill="#5ef2ff"/>
+        <rect x="17" y="13" width="8" height="4" fill="#5ef2ff"/>
+        <rect x="1" y="15" width="3" height="3" fill="#2a8fb5"/>
+        <rect x="24" y="15" width="3" height="3" fill="#2a8fb5"/>
+        <rect x="9" y="18" width="10" height="5" fill="#aebfe0"/>
+        <rect x="11" y="23" width="6" height="3" fill="#5a6fa6"/>
+        <rect x="10" y="26" width="3" height="3" fill="#ffd84d"/>
+        <rect x="15" y="26" width="3" height="3" fill="#ffd84d"/>
+        <rect x="11" y="27" width="3" height="2" fill="#ff8a3d"/>
+        <rect x="14" y="27" width="3" height="2" fill="#ff8a3d"/>
+      </svg>
+    </div>
+    <div class="avatar-toggle" aria-label="头像开关">
+      <span class="toggle-label">是否启用头像 <em>关闭后仅保留孙塔菲 &amp; 易霸</em></span>
+      <button class="switch on" id="avatarToggle" role="switch" aria-checked="true" aria-label="是否启用头像"><i></i></button>
+      <span class="toggle-state" id="avatarState">开</span>
+    </div>
+    <div class="menu-btns">
+      <button class="pbtn primary" id="btnStart">开始游戏</button>
+      <button class="pbtn yellow" id="btnSettings">设置</button>
+      <button class="pbtn green" id="btnCredits">制作者</button>
+    </div>
+    <div class="menu-foot">像素弹幕射击 · 竖屏</div>
+  </section>
+
+  <!-- 设置 -->
+  <section class="screen hidden" id="screen-settings">
+    <div class="topbar">
+      <button class="xbtn" id="settingsBack" aria-label="返回">×</button>
+      <span class="ver">设置</span>
+      <span style="width:46px"></span>
+    </div>
+    <div class="center-fill">
+      <div class="settings-wrap">
+        <div class="settings-card">
+          <div class="settings-info">
+            <div class="settings-title">作弊模式</div>
+            <div class="settings-desc">开启后战机不会扣血，攻击力提升至 200%（可随时开关）</div>
+          </div>
+          <button class="switch" id="cheatToggle" role="switch" aria-checked="false" aria-label="作弊模式"><i></i></button>
+          <span class="toggle-state off" id="cheatState">关</span>
+        </div>
+        <div class="settings-tip">开启后立即生效 · 该设置只保存在本机浏览器</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 制作者 -->
+  <section class="screen hidden" id="screen-credits">
+    <div class="topbar">
+      <button class="xbtn" id="creditsBack" aria-label="返回">×</button>
+      <span class="ver">制作者</span>
+      <span style="width:46px"></span>
+    </div>
+    <div class="center-fill">
+      <div class="author-avatar" id="authorAvatar"></div>
+      <div>
+        <div class="author-role">CREATED BY</div>
+        <div class="author-name">孙塔菲258</div>
+      </div>
+      <div class="tiny-note">感谢游玩 · 像素小游戏</div>
+    </div>
+  </section>
+
+  <!-- 剧情对话 -->
+  <section class="screen hidden" id="screen-story">
+    <div class="story-scene">
+      <div class="mission-tag">MISSION 01</div>
+      <div class="mission-title">星海求救信号</div>
+      <div class="missing-row" id="missingRow"></div>
+    </div>
+    <div class="dialog-wrap">
+      <div class="dialog-box">
+        <div class="speaker">旁白</div>
+        <div class="dialog-text" id="dialogText"></div>
+        <div class="dialog-foot">
+          <button class="confirm-btn" id="btnConfirm">确认</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 选关 -->
+  <section class="screen hidden" id="screen-levels">
+    <div class="levels-head">
+      <button class="xbtn" id="levelsBack" aria-label="返回">×</button>
+      <div>
+        <div class="levels-title">选择关卡</div>
+        <div class="levels-sub">通关前四关后解锁最终关</div>
+      </div>
+    </div>
+    <div class="levels-list" id="levelsList"></div>
+    <div class="levels-foot">通关前四关解锁最终关 · 最终决战已开放</div>
+  </section>
+
+
+  <!-- 战斗 -->
+  <section class="screen hidden" id="screen-game">
+    <canvas id="gameCanvas" width="360" height="640"></canvas>
+    <div class="game-top">
+      <button class="xbtn game-back" id="gameBack" aria-label="退出关卡">×</button>
+    </div>
+    <div class="game-overlay hidden" id="gameOverlay">
+      <div class="result-box">
+        <div class="result-kicker" id="resultKicker">MISSION COMPLETE</div>
+        <div class="result-title" id="resultTitle">挑战胜利</div>
+        <div class="result-friend" id="resultFriend"></div>
+        <div class="result-actions">
+          <button class="confirm-btn revive hidden" id="resultRevive">立即复活！</button>
+          <div class="result-revive-note hidden" id="resultReviveNote"></div>
+          <button class="confirm-btn" id="resultRetry">再玩一次</button>
+          <button class="confirm-btn alt" id="resultBack">返回选关</button>
+        </div>
+      </div>
+    </div>
+    <div class="cutscene hidden" id="finalCutscene">
+      <div class="cutscene-box">
+        <div class="cutscene-speaker" id="cutSpeaker">小博禹</div>
+        <div class="cutscene-text" id="cutText"></div>
+        <div class="cutscene-foot"><button class="confirm-btn" id="cutNext">继续</button></div>
+      </div>
+    </div>
+  </section>
+  <div id="toast"></div>
+</div>
+<script src="p0.js"></script>
+<script src="p1.js"></script>
+<script src="p2.js"></script>
+<script src="p3.js"></script>
+<script src="p4.js"></script>
+<script src="p5.js"></script>
+<script src="p6.js"></script>
+<script src="p7.js"></script>
+<script src="p8.js"></script>
+<script src="p9.js"></script>
+<script src="p10.js"></script>
+<script src="game-1.js"></script>
+<script src="game-2.js"></script>
+<script src="game-3.js"></script>
+<script src="game-4.js"></script>
+<script src="game-5.js"></script>
+</body>
+</html>
